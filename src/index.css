@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #5B1A2B;
+  --color-wine-dark: #3F0F1D;
+  --color-wine-light: #7A2A3E;
+  --color-gold: #C9A24B;
+  --color-gold-light: #E3C77F;
+  --color-gold-dark: #A8842F;
+  --color-cream: #FAF6EF;
+  --color-sand: #EFE6D8;
+  --color-ink: #2B1D17;
+  --color-muted: #7A6A60;
+
+  --font-display: "Reem Kufi", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { @apply bg-gold/40; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary, .btn-gold, .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-wine text-cream hover:bg-wine-dark shadow-lg shadow-wine/20; }
+  .btn-gold { @apply bg-gold text-wine-dark hover:bg-gold-light; }
+  .btn-outline { @apply border border-wine/30 text-wine hover:bg-wine hover:text-cream; }
+  .card { @apply rounded-2xl bg-white/70 border border-sand shadow-sm; }
+  .input {
+    @apply w-full rounded-xl border border-sand bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30;
+  }
+  .label { @apply mb-1.5 block text-sm font-bold text-ink; }
+  .chip { @apply rounded-full border px-4 py-2 text-sm font-medium transition; }
+}
+
+.pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='none' stroke='%23C9A24B' stroke-opacity='0.18' stroke-width='1'/%3E%3C/svg%3E");
+}
