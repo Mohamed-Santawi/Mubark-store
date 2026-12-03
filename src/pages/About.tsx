@@ -3,7 +3,7 @@ import { Eye, Target, Heart, Leaf, Award, Users, ArrowLeft } from 'lucide-react'
 import BottleArt from '../components/BottleArt'
 import { PageHeader, SectionTitle } from '../components/ui'
 import { getProduct } from '../data/products'
-import { team } from '../data/content'
+import { team, teamRoles } from '../data/content'
 import { usePageMeta } from '../lib/utils'
 
 const values = [
@@ -89,10 +89,14 @@ export default function About() {
               </span>
               <h3 className="mt-4 text-xl font-bold">{m.name}</h3>
               <p className="mt-1 font-mono text-sm text-muted">{m.id}</p>
-              <p className="mt-3 rounded-full bg-sand px-4 py-1.5 text-sm">{m.role}</p>
             </div>
           ))}
         </div>
+        <ul className="card mx-auto mt-6 max-w-2xl space-y-2 p-6 text-center">
+          {teamRoles.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
         <div className="mt-12 text-center">
           <Link to="/products" className="btn-primary">
             اكتشف عطورنا <ArrowLeft className="size-4" />
